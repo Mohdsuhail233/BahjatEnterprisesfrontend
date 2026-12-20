@@ -123,9 +123,9 @@ export default function Navbar() {
               >
                 <div className="flex items-center gap-1">
                   <Link
-                    to="/categories"
+                    to="/categories/"
                     className={`py-2 font-normal transition-colors ${
-                      activeDropdown === 'products' || location.pathname === '/categories' || location.pathname.startsWith('/category/')
+                      activeDropdown === 'products' || location.pathname === '/categories/' || location.pathname.startsWith('/category/')
                         ? 'text-zinc-950 font-medium'
                         : 'text-zinc-600 hover:text-zinc-950'
                     }`}
@@ -177,7 +177,7 @@ export default function Navbar() {
                                 return (
                                   <Link
                                     key={cat.id}
-                                    to={`/category/${cat.id}`}
+                                    to={`/category/${cat.id}/`}
                                     onMouseEnter={() => setHoveredCategory(cat.id)}
                                     onClick={() => setActiveDropdown(null)}
                                     className={`group flex items-center justify-between font-bold text-[12px] tracking-tight uppercase transition-all py-1.5 px-2.5 rounded-md leading-tight ${
@@ -195,7 +195,7 @@ export default function Navbar() {
                               })}
                               <div className="pt-2 border-t border-zinc-100 mt-2">
                                 <Link
-                                  to="/categories"
+                                  to="/categories/"
                                   onClick={() => setActiveDropdown(null)}
                                   className="block font-bold text-[11.5px] tracking-tight uppercase text-zinc-400 hover:text-zinc-950 px-2.5 py-1 transition-colors"
                                 >
@@ -212,7 +212,7 @@ export default function Navbar() {
                             </h4>
                             <div className="space-y-1.5">
                               <Link
-                                to={`/category/${currentCat.id}`}
+                                to={`/category/${currentCat.id}/`}
                                 onClick={() => setActiveDropdown(null)}
                                 className="block text-[13px] font-semibold text-zinc-950 hover:text-zinc-600 transition-colors pb-1"
                               >
@@ -221,7 +221,7 @@ export default function Navbar() {
                               {currentCat.col1Links.map((subCat) => (
                                 <Link
                                   key={subCat}
-                                  to={`/category/${currentCat.id}?sub=${encodeURIComponent(subCat)}`}
+                                  to={`/category/${currentCat.id}/?sub=${encodeURIComponent(subCat)}`}
                                   onClick={() => setActiveDropdown(null)}
                                   className="block text-[13px] text-zinc-600 hover:text-zinc-950 font-normal leading-snug py-0.5 transition-colors"
                                 >
@@ -240,7 +240,7 @@ export default function Navbar() {
                               {currentCat.col2Links.map((subCat) => (
                                 <Link
                                   key={subCat}
-                                  to={`/category/${currentCat.id}?sub=${encodeURIComponent(subCat)}`}
+                                  to={`/category/${currentCat.id}/?sub=${encodeURIComponent(subCat)}`}
                                   onClick={() => setActiveDropdown(null)}
                                   className="block text-[13px] text-zinc-600 hover:text-zinc-950 font-normal leading-snug py-0.5 transition-colors"
                                 >
@@ -259,7 +259,9 @@ export default function Navbar() {
                               {currentCat.priorityLinks.map((item, idx) => (
                                 <Link
                                   key={idx}
-                                  to={item.href}
+                                  to={item.href === '/rfq'
+                                    ? `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('Please quote for ' + currentCat.name)}`
+                                    : item.href.replace(/^([^?]+)(.*)$/, '$1/$2')}
                                   onClick={() => setActiveDropdown(null)}
                                   className="block text-[13px] text-zinc-700 hover:text-zinc-950 font-medium py-0.5 transition-colors"
                                 >
@@ -417,9 +419,9 @@ export default function Navbar() {
 
               {/* 5. About Us */}
               <Link
-                to="/about"
+                to="/about/"
                 className={`font-normal transition-colors py-2 ${
-                  location.pathname === '/about'
+                  location.pathname === '/about/'
                     ? 'text-zinc-950 font-medium'
                     : 'text-zinc-600 hover:text-zinc-950'
                 }`}
@@ -534,7 +536,7 @@ export default function Navbar() {
                   {results.map((p) => (
                     <Link
                       key={p.id}
-                      to={`/product/${p.id}`}
+                      to={`/product/${p.id}/`}
                       onClick={() => setSearchOpen(false)}
                       className="flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-zinc-50 transition-colors"
                     >
@@ -571,7 +573,7 @@ export default function Navbar() {
                     {['Electrical', 'Tools', 'Fasteners', 'Plumbing', 'Safety'].map((item) => (
                       <Link
                         key={item}
-                        to={`/category/${item.toLowerCase()}`}
+                        to={`/category/${item.toLowerCase()}/`}
                         onClick={() => setSearchOpen(false)}
                         className="text-xs px-3 py-1.5 rounded-lg bg-zinc-100 hover:bg-zinc-200 text-zinc-700 transition-colors"
                       >
@@ -602,7 +604,7 @@ export default function Navbar() {
                   Categories ({CATEGORIES.length})
                 </span>
                 <Link
-                  to="/categories"
+                  to="/categories/"
                   onClick={() => setMobileMenu(false)}
                   className="text-xs font-semibold text-blue-600 hover:text-blue-800"
                 >
@@ -615,7 +617,7 @@ export default function Navbar() {
                 {CATEGORIES.map((cat) => (
                   <Link
                     key={cat.id}
-                    to={`/category/${cat.id}`}
+                    to={`/category/${cat.id}/`}
                     onClick={() => setMobileMenu(false)}
                     className="flex items-center gap-2 p-2.5 rounded-xl bg-zinc-50 hover:bg-zinc-100 border border-zinc-200/70 text-zinc-800 hover:text-zinc-950 transition-colors"
                   >
@@ -644,10 +646,10 @@ export default function Navbar() {
                 <span>Product Catalog PDF</span>
               </a>
               <Link
-                to="/about"
+                to="/about/"
                 onClick={() => setMobileMenu(false)}
                 className={`block px-3 py-2 text-sm font-medium rounded-lg ${
-                  location.pathname === '/about'
+                  location.pathname === '/about/'
                     ? 'bg-zinc-100 text-zinc-950 font-semibold'
                     : 'text-zinc-800 hover:bg-zinc-100'
                 }`}

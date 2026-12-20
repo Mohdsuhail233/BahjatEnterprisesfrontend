@@ -1,10 +1,11 @@
+import { canonicalUrl as normalizeUrl } from '../catalogSeo.js';
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 
 const DEFAULT_TITLE = 'Bahjat Enterprises | Industrial & Electrical Supplies';
 const DEFAULT_DESCRIPTION = 'Bahjat Enterprises is an authorized distributor & procurement partner supplying certified electrical components, instrumentation, plumbing, safety equipment, fasteners, and precision tools.';
 const DEFAULT_IMAGE = 'https://bahjatenterprises.com/logo/logo.png';
-const SITE_URL = 'https://bahjatenterprises.com';
+
 
 function setMetaTag(attribute, key, content) {
   if (!content) return;
@@ -55,10 +56,7 @@ export default function SEO({
     document.title = formattedTitle;
 
     // 2. Canonical URL (exclude query/tracking parameters by default, normalize trailing slashes)
-    const cleanPath = location.pathname.length > 1 && location.pathname.endsWith('/')
-      ? location.pathname.slice(0, -1)
-      : location.pathname;
-    const canonicalUrl = canonical || `${SITE_URL}${cleanPath}`;
+    const canonicalUrl = normalizeUrl(canonical || location.pathname);
     setCanonicalLink(canonicalUrl);
 
     // 3. Indexing & Robots Directives

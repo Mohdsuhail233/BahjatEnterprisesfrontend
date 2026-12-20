@@ -37,7 +37,7 @@ export default function Home() {
         <h1 className="sr-only">Bahjat Enterprises — Industrial, Electrical &amp; Mechanical Supplies</h1>
         <div className="max-w-[1920px] mx-auto">
           <Link
-            to="/categories"
+            to="/categories/"
             className="block focus:outline-none group"
             title="Explore Our Products"
             aria-label="Explore Bahjat Enterprises product categories"
@@ -76,7 +76,7 @@ export default function Home() {
                 Featured Products
               </h2>
               <Link
-                to="/categories"
+                to="/categories/"
                 className="group text-xs sm:text-sm font-semibold text-zinc-600 hover:text-zinc-950 flex items-center gap-1.5 transition-colors"
               >
                 <span>View All Products</span>

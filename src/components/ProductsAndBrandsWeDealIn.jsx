@@ -327,7 +327,7 @@ export default function ProductsAndBrandsWeDealIn({ isFullPage = false }) {
           </div>
           <div className="flex items-center gap-3 shrink-0">
             <Link
-              to="/products"
+              to="/categories/"
               className="inline-flex items-center gap-2 bg-zinc-900 hover:bg-zinc-800 text-white font-semibold text-xs sm:text-sm px-6 py-3 rounded-full transition-all shadow-sm active:scale-95"
             >
               <span>Explore Full Catalog</span>

@@ -1,3 +1,4 @@
+import { productSeo } from '../catalogSeo.js';
 import React, { useState, useEffect } from 'react';
 import { useParams, Link, Navigate, useNavigate, useLocation } from 'react-router-dom';
 import { getProductById, getCategoryById, getRelatedProducts, WHATSAPP_NUMBER } from '../data';
@@ -193,7 +194,7 @@ export default function ProductPage() {
   if (!product) return <Navigate to="/" />;
 
   const category = getCategoryById(product.category);
-  const returnUrl = location.state?.from || (category ? `/category/${category.id}` : '/categories');
+  const returnUrl = location.state?.from || (category ? `/category/${category.id}/` : '/categories/');
   const related = getRelatedProducts(product);
   const specs = getProductSpecifications(product, category);
 
@@ -230,9 +231,7 @@ export default function ProductPage() {
     setTimeout(() => setCopiedPartNo(false), 2000);
   };
 
-  const pageTitle = `${product.name} | Bahjat Enterprises`;
-  const pageDescription = `${product.name} supplied by Bahjat Enterprises. Category: ${category?.name || product.subCategory || 'Industrial'}. View specifications, request formal quotation, and order direct from Bahjat Enterprises.`;
-
+  const seo = productSeo(product, category);
   const brandTag = product.brand ? `, ${product.brand}` : '';
   const categoryTag = category?.name ? `, ${category.name}` : '';
   const subCategoryTag = product.subCategory ? `, ${product.subCategory}` : '';
@@ -241,64 +240,12 @@ export default function ProductPage() {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
       <SEO
-        title={pageTitle}
-        description={pageDescription}
-        ogImage={product.image || 'https://bahjatenterprises.com/logo/logo.png'}
+        title={seo.title}
+        description={seo.description}
+        ogImage={seo.image}
         ogType="product"
         keywords={productKeywords}
-        schema={{
-          "@context": "https://schema.org",
-          "@graph": [
-            {
-              "@type": "BreadcrumbList",
-              "@id": `https://bahjatenterprises.com/product/${product.id}#breadcrumb`,
-              "itemListElement": [
-                {
-                  "@type": "ListItem",
-                  "position": 1,
-                  "name": "Home",
-                  "item": "https://bahjatenterprises.com/"
-                },
-                ...(category ? [{
-                  "@type": "ListItem",
-                  "position": 2,
-                  "name": category.name,
-                  "item": `https://bahjatenterprises.com/category/${category.id}`
-                }] : []),
-                {
-                  "@type": "ListItem",
-                  "position": category ? 3 : 2,
-                  "name": product.name,
-                  "item": `https://bahjatenterprises.com/product/${product.id}`
-                }
-              ]
-            },
-            {
-              "@type": "Product",
-              "@id": `https://bahjatenterprises.com/product/${product.id}#product`,
-              "name": product.name,
-              "image": product.image ? (product.image.startsWith('http') ? product.image : `https://bahjatenterprises.com${product.image}`) : undefined,
-              "description": product.description || `${product.name} industrial supply`,
-              "sku": product.id,
-              "mpn": product.id,
-              "brand": {
-                "@type": "Brand",
-                "name": product.brand || "Bahjat Enterprises"
-              },
-              "offers": {
-                "@type": "Offer",
-                "url": `https://bahjatenterprises.com/product/${product.id}`,
-                "availability": "https://schema.org/InStock",
-                "itemCondition": "https://schema.org/NewCondition",
-                "seller": {
-                  "@type": "Organization",
-                  "name": "Bahjat Enterprises",
-                  "url": "https://bahjatenterprises.com/"
-                }
-              }
-            }
-          ]
-        }}
+        schema={seo.schema}
       />
 
       {/* Back button & Breadcrumb */}
@@ -494,7 +441,9 @@ export default function ProductPage() {
 
               {/* Description Paragraph */}
               <p className="text-neutral-500 text-xs sm:text-sm leading-relaxed mb-3">
-                {product.description ||
+                {product.id === 'tool-139-torex-screw-driver'
+                  ? 'Torx screwdriver (also listed as Torex) for star-shaped screw heads. Available sizes include T10, T15, T20, T25 and T30. Specify the tip size, nylon or transparent handle and quantity when requesting a quote.'
+                  : product.description ||
                   "Precision engineering has become a cornerstone of modern manufacturing, driving innovations across industries like automotive, heavy infrastructure and process piping."}
               </p>
 

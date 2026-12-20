@@ -12,7 +12,7 @@ export default function ProductCard({ product }) {
       className="h-full flex flex-col"
     >
       <Link
-        to={`/product/${product.id}`}
+        to={`/product/${product.id}/`}
         state={{ from: `${location.pathname}${location.search}` }}
         aria-label={`View ${product.name} specifications and inquiry`}
         className="group flex flex-col h-full focus:outline-none"

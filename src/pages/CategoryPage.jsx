@@ -1,3 +1,4 @@
+import { categorySeo } from '../catalogSeo.js';
 import React, { useState, useEffect, useRef } from 'react';
 import { useParams, useSearchParams, Link, Navigate } from 'react-router-dom';
 import { getCategoryById, CATEGORIES, FEATURED_PRODUCTS } from '../data';
@@ -136,8 +137,9 @@ export default function CategoryPage() {
     }
   };
 
-  const pageTitle = `${category.name}${subCategoryParam ? ` - ${subCategoryParam}` : ''} | Industrial Supplies`;
-  const pageDescription = `Procure certified ${category.name} from Bahjat Enterprises. Authorized distributor offering ${allCategoryProducts.length}+ products, technical specifications, and fast quotation.`;
+  const seo = categorySeo(category);
+  const pageTitle = subCategoryParam ? subCategoryParam + ' | ' + seo.title : seo.title;
+  const pageDescription = seo.description;
 
   return (
     <div className="min-h-screen bg-white py-8 sm:py-12">
@@ -163,13 +165,13 @@ export default function CategoryPage() {
                 "@type": "ListItem",
                 "position": 2,
                 "name": "Categories",
-                "item": "https://bahjatenterprises.com/categories"
+                "item": "https://bahjatenterprises.com/categories/"
               },
               {
                 "@type": "ListItem",
                 "position": 3,
                 "name": category.name,
-                "item": `https://bahjatenterprises.com/category/${category.id}`
+                "item": `https://bahjatenterprises.com/category/${category.id}/`
               }
             ]
           }
@@ -182,9 +184,9 @@ export default function CategoryPage() {
         <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs sm:text-sm text-zinc-500 mb-6 flex-wrap">
           <Link to="/" className="hover:text-zinc-900 transition-colors">Home</Link>
           <span aria-hidden="true">/</span>
-          <Link to="/categories" className="hover:text-zinc-900 transition-colors">Categories</Link>
+          <Link to="/categories/" className="hover:text-zinc-900 transition-colors">Categories</Link>
           <span aria-hidden="true">/</span>
-          <Link to={`/category/${category.id}`} className="hover:text-zinc-900 transition-colors">{category.name}</Link>
+          <Link to={`/category/${category.id}/`} className="hover:text-zinc-900 transition-colors">{category.name}</Link>
           {priorityParam && (
             <>
               <span aria-hidden="true">/</span>
@@ -211,11 +213,11 @@ export default function CategoryPage() {
               )}
             </h1>
             <p className="text-xs sm:text-sm text-zinc-500 mt-1">
-              {category.description}
+              {['tools', 'oil-gas-pipe-fittings'].includes(category.id) ? seo.description : category.description}
             </p>
           </div>
           <Link
-            to="/categories"
+            to="/categories/"
             className="hidden sm:inline-flex items-center text-xs font-medium text-zinc-500 hover:text-zinc-900 transition-colors"
           >
             ← All Categories
@@ -356,6 +358,19 @@ export default function CategoryPage() {
           </div>
         )}
 
+        {!hasActiveFilters && allCategoryProducts.length > ITEMS_PER_PAGE && (
+          <details className="mb-8">
+            <summary className="cursor-pointer font-semibold">All {category.name} products by name</summary>
+            <ul className="mt-4 columns-1 sm:columns-2 lg:columns-3 text-sm">
+              {[...allCategoryProducts].sort((a, b) => a.name < b.name ? -1 : a.name > b.name ? 1 : 0).map(item => (
+                <li key={item.id} className="break-inside-avoid py-1">
+                  <Link className="hover:underline" to={`/product/${item.id}/`}>{item.name}</Link>
+                </li>
+              ))}
+            </ul>
+          </details>
+        )}
+
         {/* Other Categories Quick Navigation */}
         <div className="bg-white rounded-3xl p-6 sm:p-8 border border-zinc-200/90 shadow-sm mt-10">
           <div className="flex items-center justify-between mb-6 flex-wrap gap-2">
@@ -368,7 +383,7 @@ export default function CategoryPage() {
               </p>
             </div>
             <Link
-              to="/categories"
+              to="/categories/"
               className="text-xs sm:text-sm font-semibold text-blue-600 hover:text-blue-800 flex items-center gap-1 group"
             >
               <span>View All Categories</span>
@@ -382,7 +397,7 @@ export default function CategoryPage() {
               return (
                 <Link
                   key={c.id}
-                  to={`/category/${c.id}`}
+                  to={`/category/${c.id}/`}
                   className="p-3 sm:p-3.5 rounded-2xl bg-zinc-50/80 hover:bg-white border border-zinc-200/80 hover:border-zinc-300 hover:shadow-md transition-all duration-200 flex items-center gap-3 group"
                 >
                   {/* Category Image Thumbnail */}
@@ -421,7 +436,7 @@ export default function CategoryPage() {
 
             {/* 12th card: View Full Catalog to balance the 4-column grid with zero empty spots */}
             <Link
-              to="/categories"
+              to="/categories/"
               className="p-3 sm:p-3.5 rounded-2xl bg-gradient-to-br from-zinc-900 to-zinc-950 text-white border border-zinc-800 hover:shadow-lg transition-all duration-200 flex items-center gap-3 group"
             >
               <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-white/10 flex items-center justify-center text-xl flex-shrink-0 group-hover:scale-105 transition-transform">

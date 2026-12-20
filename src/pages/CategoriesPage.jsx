@@ -99,7 +99,7 @@ export default function CategoriesPage() {
                   className="w-full max-w-[160px] transform hover:-translate-y-2 hover:scale-105 transition-all duration-300"
                 >
                   <Link
-                    to={`/category/${cat.id}`}
+                    to={`/category/${cat.id}/`}
                     className="group flex flex-col items-center text-center focus:outline-none w-full"
                     aria-label={`Browse ${cat.name} supplies`}
                   >

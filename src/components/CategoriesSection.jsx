@@ -61,7 +61,7 @@ export default function CategoriesSection({ title = 'Explore a Wide Range of Cat
               className="w-full max-w-[160px]"
             >
               <Link
-                to={`/category/${cat.id}`}
+                to={`/category/${cat.id}/`}
                 aria-label={`Browse ${cat.name} supplies`}
                 className="group flex flex-col items-center text-center focus:outline-none w-full"
               >

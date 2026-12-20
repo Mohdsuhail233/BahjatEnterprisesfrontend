@@ -133,32 +133,32 @@ export default function Footer() {
                 </h4>
                 <ul className="space-y-2.5 text-xs sm:text-[13px] text-zinc-500">
                   <li>
-                    <Link to="/category/electrical" className="hover:text-zinc-950 transition-colors">
+                    <Link to="/category/electrical/" className="hover:text-zinc-950 transition-colors">
                       Electrical
                     </Link>
                   </li>
                   <li>
-                    <Link to="/category/plumbing" className="hover:text-zinc-950 transition-colors">
+                    <Link to="/category/plumbing/" className="hover:text-zinc-950 transition-colors">
                       Plumbing
                     </Link>
                   </li>
                   <li>
-                    <Link to="/category/surgical" className="hover:text-zinc-950 transition-colors">
+                    <Link to="/category/surgical/" className="hover:text-zinc-950 transition-colors">
                       Surgical & Medical
                     </Link>
                   </li>
                   <li>
-                    <Link to="/category/instrumentation" className="hover:text-zinc-950 transition-colors">
+                    <Link to="/category/instrumentation/" className="hover:text-zinc-950 transition-colors">
                       Instrumentation
                     </Link>
                   </li>
                   <li>
-                    <Link to="/category/hardware" className="hover:text-zinc-950 transition-colors">
+                    <Link to="/category/hardware/" className="hover:text-zinc-950 transition-colors">
                       Hardware & Fasteners
                     </Link>
                   </li>
                   <li>
-                    <Link to="/category/tools" className="hover:text-zinc-950 transition-colors">
+                    <Link to="/category/tools/" className="hover:text-zinc-950 transition-colors">
                       Tools & Equipment
                     </Link>
                   </li>
@@ -172,17 +172,17 @@ export default function Footer() {
                 </h4>
                 <ul className="space-y-2.5 text-xs sm:text-[13px] text-zinc-500">
                   <li>
-                    <Link to="/categories" className="hover:text-zinc-950 transition-colors">
+                    <Link to="/categories/" className="hover:text-zinc-950 transition-colors">
                       All Categories
                     </Link>
                   </li>
                   <li>
-                    <Link to="/products" className="hover:text-zinc-950 transition-colors">
+                    <Link to="/categories/" className="hover:text-zinc-950 transition-colors">
                       Product Catalog
                     </Link>
                   </li>
                   <li>
-                    <Link to="/products-we-deal-in" className="hover:text-zinc-950 transition-colors font-medium">
+                    <Link to="/products-we-deal-in/" className="hover:text-zinc-950 transition-colors font-medium">
                       Products &amp; Brands We Deal In
                     </Link>
                   </li>
@@ -197,12 +197,12 @@ export default function Footer() {
                     </a>
                   </li>
                   <li>
-                    <Link to="/category/electrical" className="hover:text-zinc-950 transition-colors">
+                    <Link to="/category/electrical/" className="hover:text-zinc-950 transition-colors">
                       Priority Stock
                     </Link>
                   </li>
                   <li>
-                    <Link to="/about#quality" className="hover:text-zinc-950 transition-colors">
+                    <Link to="/about/#quality" className="hover:text-zinc-950 transition-colors">
                       Quality Standards
                     </Link>
                   </li>
@@ -216,17 +216,17 @@ export default function Footer() {
                 </h4>
                 <ul className="space-y-2.5 text-xs sm:text-[13px] text-zinc-500">
                   <li>
-                    <Link to="/about" className="hover:text-zinc-950 transition-colors">
+                    <Link to="/about/" className="hover:text-zinc-950 transition-colors">
                       About Us
                     </Link>
                   </li>
                   <li>
-                    <Link to="/about#leadership" className="hover:text-zinc-950 transition-colors">
+                    <Link to="/about/#leadership" className="hover:text-zinc-950 transition-colors">
                       Leadership & Vision
                     </Link>
                   </li>
                   <li>
-                    <Link to="/about#partners" className="hover:text-zinc-950 transition-colors">
+                    <Link to="/about/#partners" className="hover:text-zinc-950 transition-colors">
                       Partners & Supply
                     </Link>
                   </li>
@@ -252,13 +252,13 @@ export default function Footer() {
               © {currentYear} {COMPANY_NAME}. All rights reserved.
             </p>
             <div className="flex items-center gap-5 sm:gap-7">
-              <Link to="/about#privacy" className="hover:text-zinc-700 transition-colors">
+              <Link to="/about/#privacy" className="hover:text-zinc-700 transition-colors">
                 Privacy Policy
               </Link>
-              <Link to="/about#privacy" className="hover:text-zinc-700 transition-colors">
+              <Link to="/about/#privacy" className="hover:text-zinc-700 transition-colors">
                 Terms of Service
               </Link>
-              <Link to="/about#privacy" className="hover:text-zinc-700 transition-colors">
+              <Link to="/about/#privacy" className="hover:text-zinc-700 transition-colors">
                 Cookies Settings
               </Link>
             </div>

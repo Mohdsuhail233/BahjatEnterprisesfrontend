@@ -571,7 +571,7 @@ export default function AboutPage() {
             </motion.a>
             <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.96 }}>
               <Link
-                to="/categories"
+                to="/categories/"
                 className="w-full sm:w-auto bg-white hover:bg-neutral-100 text-neutral-800 font-medium text-sm px-6 py-3 rounded-xl transition-colors border border-neutral-300 inline-flex items-center justify-center shadow-xs"
               >
                 Explore Products Catalog

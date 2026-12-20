@@ -1,3 +1,4 @@
+import { canonicalUrl, productSeo, categorySeo } from '../src/catalogSeo.js';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -67,8 +68,7 @@ async function prerender() {
   CATEGORIES.forEach((cat) => {
     routes.push({
       url: `/category/${cat.id}`,
-      title: `${cat.name} | Industrial Supplies | Bahjat Enterprises`,
-      description: `Procure certified ${cat.name} from Bahjat Enterprises. Authorized distributor offering ${cat.name} products, specifications, and fast quotation.`,
+      ...categorySeo(cat),
       keywords: `${cat.name}, industrial supply, certified ${cat.name}, buy ${cat.name}, Bahjat Enterprises distributor, procurement, price quote`,
     });
   });
@@ -89,62 +89,8 @@ async function prerender() {
 
       productMap.set(product.id, {
         url: cleanUrl,
-        title: `${product.name} | ${product.brand || 'Bahjat Enterprises'}`,
-        description: `${product.name} by ${product.brand || 'Bahjat Enterprises'}. Category: ${cat?.name || 'Industrial'}. View specifications, request formal quotation, and order direct from Bahjat Enterprises.`,
+        ...productSeo(product, cat),
         keywords: productKeywords,
-        schema: {
-          "@context": "https://schema.org",
-          "@graph": [
-            {
-              "@type": "BreadcrumbList",
-              "@id": `https://bahjatenterprises.com${cleanUrl}#breadcrumb`,
-              "itemListElement": [
-                {
-                  "@type": "ListItem",
-                  "position": 1,
-                  "name": "Home",
-                  "item": "https://bahjatenterprises.com/"
-                },
-                ...(cat ? [{
-                  "@type": "ListItem",
-                  "position": 2,
-                  "name": cat.name,
-                  "item": `https://bahjatenterprises.com/category/${cat.id}`
-                }] : []),
-                {
-                  "@type": "ListItem",
-                  "position": cat ? 3 : 2,
-                  "name": product.name,
-                  "item": `https://bahjatenterprises.com${cleanUrl}`
-                }
-              ]
-            },
-            {
-              "@type": "Product",
-              "@id": `https://bahjatenterprises.com${cleanUrl}#product`,
-              "name": product.name,
-              "image": product.image ? (product.image.startsWith('http') ? product.image : `https://bahjatenterprises.com${product.image}`) : undefined,
-              "description": product.description || `${product.name} industrial supply`,
-              "sku": product.id,
-              "mpn": product.id,
-              "brand": {
-                "@type": "Brand",
-                "name": product.brand || "Bahjat Enterprises"
-              },
-              "offers": {
-                "@type": "Offer",
-                "url": `https://bahjatenterprises.com${cleanUrl}`,
-                "availability": "https://schema.org/InStock",
-                "itemCondition": "https://schema.org/NewCondition",
-                "seller": {
-                  "@type": "Organization",
-                  "name": "Bahjat Enterprises",
-                  "url": "https://bahjatenterprises.com/"
-                }
-              }
-            }
-          ]
-        }
       });
     }
   });
@@ -156,32 +102,27 @@ async function prerender() {
   let count = 0;
   for (const route of routes) {
     try {
-      const appHtml = render(route.url);
-
-      let html = template;
-      // 1. Replace <title>
-      html = html.replace(/<title>.*?<\/title>/, `<title>${route.title}</title>`);
-      // 2. Replace <meta name="description">
-      html = html.replace(/<meta name="description" content=".*?" \/>/, `<meta name="description" content="${route.description.replace(/"/g, '&quot;')}" />`);
-      // 2b. Replace <meta name="keywords">
-      if (route.keywords) {
-        html = html.replace(/<meta name="keywords" content=".*?" \/>/, `<meta name="keywords" content="${route.keywords.replace(/"/g, '&quot;')}" />`);
+      const appHtml = render(route.url === '/' ? '/' : route.url + '/');
+      const canonical = canonicalUrl(route.url);
+      let html = template.replace(/<title>.*?<\/title>/, () => `<title>${xmlEscape(route.title)}</title>`);
+      const values = {
+        description: route.description, keywords: route.keywords,
+        'og:title': route.title, 'twitter:title': route.title,
+        'og:description': route.description, 'twitter:description': route.description,
+        'og:url': canonical, 'og:type': route.schema ? 'product' : 'website',
+        'og:image': route.image, 'twitter:image': route.image,
+      };
+      html = html.replace(/(<meta (?:name|property)="([^"]+)" content=")[^"]*"/g,
+        (tag, prefix, key) => values[key] ? prefix + xmlEscape(values[key]) + '"' : tag);
+      html = html.replace(/<link rel="canonical"[^>]*>/g, '');
+      const schema = route.schema
+        ? `<script type="application/ld+json" id="route-schema">${JSON.stringify(route.schema).replace(/</g, '\\u003c')}</script>`
+        : '';
+      html = html.replace('</head>', () => `<link rel="canonical" href="${canonical}" />\n${schema}\n</head>`);
+      html = html.replace('<div id="root"></div>', () => `<div id="root">${appHtml}</div>`);
+      if (!appHtml || !html.includes(`<div id="root">${appHtml}`) || !html.includes(`property="og:url" content="${canonical}"`)) {
+        throw new Error('Prerender template mismatch');
       }
-      // 3. Replace og:title & twitter:title
-      html = html.replace(/<meta property="og:title" content=".*?" \/>/, `<meta property="og:title" content="${route.title.replace(/"/g, '&quot;')}" />`);
-      html = html.replace(/<meta name="twitter:title" content=".*?" \/>/, `<meta name="twitter:title" content="${route.title.replace(/"/g, '&quot;')}" />`);
-      // 4. Replace og:description & twitter:description
-      html = html.replace(/<meta property="og:description" content=".*?" \/>/, `<meta property="og:description" content="${route.description.replace(/"/g, '&quot;')}" />`);
-      html = html.replace(/<meta name="twitter:description" content=".*?" \/>/, `<meta name="twitter:description" content="${route.description.replace(/"/g, '&quot;')}" />`);
-      // 5. Replace canonical with single clean tag
-      const canonicalHref = `https://bahjatenterprises.com${route.url === '/' ? '/' : route.url}`;
-      html = html.replace(/<link rel="canonical" href=".*?" \/>/, `<link rel="canonical" href="${canonicalHref}" />`);
-      // 6. Inject schema if present
-      if (route.schema) {
-        html = html.replace('</head>', `    <script type="application/ld+json" id="route-schema">${JSON.stringify(route.schema)}</script>\n  </head>`);
-      }
-      // 7. Replace <div id="root"></div> with prerendered appHtml
-      html = html.replace('<div id="root"></div>', `<div id="root">${appHtml}</div>`);
 
       // Target path
       const filePath = route.url === '/'
@@ -196,17 +137,20 @@ async function prerender() {
       fs.writeFileSync(filePath, html, 'utf-8');
       count++;
     } catch (err) {
-      console.warn(`Failed to prerender ${route.url}:`, err.message);
+      throw new Error(`Failed to prerender ${route.url}`, { cause: err });
     }
   }
 
   console.log(`Successfully prerendered ${count}/${routes.length} pages to dist/!`);
 
-  // Generate sitemap.xml for all canonical routes
+  // Keep /products/ usable for old bookmarks but only list its canonical destination.
+  const urls = [...new Set(routes.map(route => canonicalUrl(route.url)))];
+  const indexable = routes.filter(route => route.url !== '/products');
+  if (urls.length !== indexable.length) throw new Error('Duplicate canonical URL');
   const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${routes.map(r => `  <url>
-    <loc>${xmlEscape(`https://bahjatenterprises.com${r.url === '/' ? '/' : r.url}`)}</loc>
+${indexable.map(r => `  <url>
+    <loc>${xmlEscape(canonicalUrl(r.url))}</loc>
     <changefreq>${r.url === '/' ? 'daily' : r.url.startsWith('/category/') ? 'weekly' : 'monthly'}</changefreq>
     <priority>${r.url === '/' ? '1.0' : r.url.startsWith('/category/') ? '0.9' : r.url.startsWith('/product/') ? '0.8' : '0.8'}</priority>
   </url>`).join('\n')}
@@ -215,7 +159,7 @@ ${routes.map(r => `  <url>
 
   fs.writeFileSync(path.resolve(distDir, 'sitemap.xml'), sitemapXml, 'utf-8');
   fs.writeFileSync(path.resolve(rootDir, 'public/sitemap.xml'), sitemapXml, 'utf-8');
-  console.log('Generated sitemap.xml with', routes.length, 'URLs.');
+  console.log('Generated sitemap.xml with', indexable.length, 'URLs.');
 
   // Clean up server build folder from dist
   const serverDir = path.resolve(distDir, 'server');

@@ -171,7 +171,7 @@ export default function AboutSection() {
           {/* Learn More link */}
           <div className="mt-12 text-center">
             <Link
-              to="/about"
+              to="/about/"
               className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold tracking-wider uppercase text-neutral-900 border-b-2 border-neutral-900 pb-1 hover:text-neutral-600 hover:border-neutral-600 transition-colors group"
             >
               <span>View Leadership Note &amp; Full Sourcing Scope</span>
